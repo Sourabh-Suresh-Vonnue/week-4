@@ -6,12 +6,12 @@ class EventEmitter {
     if (!this.events[event]) {
       this.events[event] = [];
     }
-    if (event === "*") {
-      for (const event in this.events) {
-        this.events[event].push(listener);
-      }
-      return;
-    }
+    // if (event === "*") {
+    //   for (const event in this.events) {
+    //     this.events[event].push(listener);
+    //   }
+    //   return;
+    // }
     this.events[event].push(listener);
     // return this;
   }
@@ -21,6 +21,7 @@ class EventEmitter {
   }
   emit(event, ...args) {
     this.events[event].forEach((listener) => listener(...args));
+    this.events['*'].forEach((listener) => listener(...args));
   }
   once(event, listener) {
     const wrapper = (...args) => {
@@ -102,4 +103,16 @@ Current users:  [
 
 userStore.once("onetimeEvent", () => console.log("This is a one time event"));
 userStore.emit("onetimeEvent"); // This is a one time event
+/*
+Current users:  [
+  { id: 101, name: 'John', age: 60 },
+  { id: 103, name: 'Alice', age: 21 }
+] 
+*/
 userStore.emit("onetimeEvent"); // (will not fire, since it was one time event (once) (removed after first fire))
+/*
+Current users:  [
+  { id: 101, name: 'John', age: 60 },
+  { id: 103, name: 'Alice', age: 21 }
+] 
+*/
