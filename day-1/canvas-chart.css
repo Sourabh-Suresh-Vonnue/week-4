@@ -1,0 +1,29 @@
+.canvas-container {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+}
+
+.canvas-bar-chart {
+  width: 500px;
+  height: 500px;
+  padding: 20px;
+  background-color: aliceblue;
+  border: 1px solid black;
+}
+
+.tooltip {
+  width: 30px;
+  position: absolute;
+  padding: 5px;
+  color: rgb(255, 213, 213);
+  font-size: large;
+  text-align: center;
+  background-color: rgba(82, 75, 67, 0.842);
+  display: none;
+}
+
+.download-btn {
+  width: 100px;
+  padding: 5px;
+}
