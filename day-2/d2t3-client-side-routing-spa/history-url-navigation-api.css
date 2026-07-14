@@ -1,0 +1,45 @@
+header {
+  padding: 5px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: antiquewhite;
+}
+
+nav ul li {
+  padding: 5px;
+}
+
+nav ul li a {
+  text-decoration: none;
+  padding: 5px;
+}
+
+.active {
+  background: rgb(53, 233, 53);
+}
+
+#breadcrumb {
+  list-style-type: none;
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  align-items: center;
+  padding: 10px;
+  background-color: rgb(179, 190, 238);
+}
+
+#breadcrumb > li::before {
+  content: ">";
+  padding-right: 10px;
+}
+
+#welcome-message {
+  width: fit-content;
+  margin-left: 100px;
+  padding: 20px;
+  font-size: large;
+  font-weight: 600;
+  color: blue;
+  display: block;
+}
