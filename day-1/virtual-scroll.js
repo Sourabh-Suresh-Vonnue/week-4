@@ -1,4 +1,24 @@
-const items = Array.from({ length: 10000 }, (_, index) => `Item: ${index + 1}`);
+const items = Array.from({ length: 1000 }, (_, index) => `Item: ${index + 1}`);
+
+const domRenderContainer = document.querySelector("#dom-render-container");
+
+// render 1000 DOM (to check performance)
+const domRenderStart = performance.now();
+domRenderContainer.innerHTML = items
+  .map((item) => `<div class="item">${item}</div>`)
+  .join("");
+requestAnimationFrame(() => {
+  const domRenderEnd = performance.now();
+  console.log(
+    "render 1000 DOM nodes, duraion: ",
+    domRenderEnd - domRenderStart,
+  ); // render 1000 DOM nodes, duraion:  21.899999998509884
+});
+
+// hide domRenderContainer, to make a shift in document, to get CLS.
+setTimeout(() => {
+  domRenderContainer.style.display = "none";
+}, 2000);
 
 const ITEM_HEIGHT = 80;
 const BUFFER_SIZE = 10;
@@ -33,4 +53,33 @@ function renderItems() {
 visibleArea.addEventListener("scroll", () => {
   requestAnimationFrame(renderItems);
 });
+
+const virtualScrollStart = performance.now();
 renderItems();
+requestAnimationFrame(() => {
+  const virtualScrollEnd = performance.now();
+  console.log(
+    "virtual scroll 1000 items, duraion: ",
+    virtualScrollEnd - virtualScrollStart,
+  ); // virtual scroll 1000 items, duraion:  1.6000000014901161
+});
+
+const perfObserver = new PerformanceObserver((entryList) => {
+  const entries = entryList.getEntries();
+  const lastEntry = entries[entries.length - 1];
+  console.log("LCP: ", lastEntry.startTime); // LCP:  204
+});
+
+perfObserver.observe({ type: "largest-contentful-paint", buffered: true });
+
+let clsValue = 0;
+const perfObserverCLS = new PerformanceObserver((entries) => {
+  entries.getEntries().forEach((entry) => {
+    if (!entry.hadRecentInput) {
+      clsValue += entry.value;
+    }
+  });
+  console.log("CLS: ", clsValue);
+});
+
+perfObserverCLS.observe({ type: "layout-shift", buffered: true });
