@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>D2T2 - Clipboard, Notification, Geolocation</title>
+    <style>
+      .copy-confirmation {
+        padding: 10px;
+        display: none;
+      }
+    </style>
+    <script src="clipboard-notification-geolocation.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <h1>Clipboard, Notification, Geolocation</h1>
+      <section>
+        <h2>Clipboard</h2>
+        <h3>Code:</h3>
+        <code id="code-block">printf('Hello World')</code>
+        <br />
+        <br />
+        <button id="copy-btn" type="button">Copy to Clipboard</button>
+        <div class="copy-confirmation"></div>
+      </section>
+
+      <br />
+      <section>
+        <h2>Notification and Geolocation</h2>
+        <button id="notification-permission-btn" type="button">
+          Grant Notification permission
+        </button>
+        <br />
+        <br />
+        <h3>Form:</h3>
+        <form id="form">
+          <label for="name">Name: </label>
+          <input type="text" name="name" id="name" /> <br />
+          <br />
+          <label for="location">Location</label>
+          <input type="text" name="location" id="location" />
+          <button id="location-btn" type="button">Get Current Location</button>
+          <br />
+          <br />
+          <button type="submit">Submit</button>
+        </form>
+      </section>
+
+      <br />
+      <section>
+        <h2>Share button using Web Share API</h2>
+        <button id="share-btn" type="button">Share</button>
+      </section>
+    </main>
+  </body>
+</html>
