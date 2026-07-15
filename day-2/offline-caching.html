@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Offline Caching</title>
+    <link rel="stylesheet" href="offline-caching.css" />
+    <script src="main.js" type="module"></script>
+  </head>
+  <body>
+    <header>
+      <h1>Offline Caching</h1>
+    </header>
+
+    <main>
+      <section class="images-section">
+        <h2>View</h2>
+        <div class="grid-container">
+          <figure>
+            <img
+              loading="lazy"
+              data-src="https://picsum.photos/800/600?random=1"
+              src=""
+              alt="aerial view of"
+            />
+            <figcaption>
+              Fig 1.1 - aerial view of land with trees and river
+            </figcaption>
+          </figure>
+          <figure>
+            <img
+              loading="lazy"
+              data-src="https://picsum.photos/800/600?random=2"
+              src=""
+              alt="moutain view"
+            />
+            <figcaption>Fig 1.2 - view of moutain near field</figcaption>
+          </figure>
+          <figure>
+            <img
+              loading="lazy"
+              data-src="assets/view.jpg"
+              src=""
+              alt="river"
+            />
+            <figcaption>Fig 1.3 - view river near moutain</figcaption>
+          </figure>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
