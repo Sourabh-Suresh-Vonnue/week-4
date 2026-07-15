@@ -1,0 +1,58 @@
+body {
+  margin: 0;
+  padding: 0;
+}
+
+header {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  background-color: rgb(180, 180, 250);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.images-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background-color: rgb(218, 235, 250);
+}
+
+.images-section h2 {
+  text-align: center;
+  background-color: rgb(0, 212, 212);
+  margin: 0;
+  padding: 15px;
+}
+
+.grid-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+  gap: 10px;
+  place-items: center;
+}
+
+.grid-container figure {
+  max-width: fit-content;
+  max-width: 400px;
+  min-height: 300px;
+}
+
+.images-section img {
+  max-width: 400px;
+  min-height: 300px;
+}
+
+#install-btn {
+    width: fit-content;
+    padding: 10px;
+    margin: 10px;
+}
