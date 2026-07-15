@@ -50,3 +50,9 @@ main {
   max-width: 400px;
   min-height: 300px;
 }
+
+#install-btn {
+    width: fit-content;
+    padding: 10px;
+    margin: 10px;
+}

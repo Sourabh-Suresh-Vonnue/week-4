@@ -15,6 +15,8 @@ self.addEventListener("install", (event) => {
       "offline-caching.js",
       "main.js",
       "assets/view.jpg",
+      "icons/icon-192px.png",
+      "icons/icon-512px.png",
     ]),
   );
 });

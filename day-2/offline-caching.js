@@ -18,3 +18,23 @@ export function init() {
 
   lazyImages.forEach((lazyImage) => imageObserver.observe(lazyImage));
 }
+
+let installPrompt = null;
+const installBtn = document.querySelector("#install-btn");
+window.addEventListener("beforeinstallprompt", (event) => {
+  event.preventDefault();
+  installPrompt = event;
+  installBtn.removeAttribute("hidden");
+});
+
+installBtn.addEventListener("click", async () => {
+  if (!installPrompt) return;
+  const result = await installPrompt.prompt();
+  console.log(`Install prompt was: ${result.outcome}`);
+  disableInAppInstallPrompt();
+});
+
+function disableInAppInstallPrompt() {
+  installPrompt = null;
+  installBtn.setAttribute("hidden", "");
+}
