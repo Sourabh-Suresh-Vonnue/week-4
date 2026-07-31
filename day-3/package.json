@@ -1,8 +1,11 @@
 {
   "devDependencies": {
+    "eslint-plugin-jest": "^29.16.0",
+    "husky": "^9.1.7",
     "jest": "^30.4.2"
   },
   "scripts": {
-    "test": "jest"
+    "test": "jest --coverage --ci",
+    "prepare": "cd .. && husky ./day-3/.husky"
   }
 }
